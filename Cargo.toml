@@ -1,0 +1,18 @@
+[package]
+name = "sdr-network"
+version = "0.1.0"
+edition = "2021"
+authors = ["tcasaniv"]
+description = "Network SDR servers, emulators, and raw I/Q streaming (RTL-TCP, GNU Radio UDP/TCP) in pure Rust"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/tcasaniv/sdr-network-rs"
+readme = "README.md"
+keywords = ["sdr", "rtl-tcp", "gnuradio", "iq", "networking"]
+categories = ["network-programming", "science"]
+
+[dependencies]
+iq-files = { version = "0.1.1", optional = true }
+
+[features]
+default = []
+io = ["dep:iq-files"]
