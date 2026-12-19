@@ -128,8 +128,8 @@ impl NetworkTxController {
             rtl0_header[4..8].copy_from_slice(&5u32.to_be_bytes());
             rtl0_header[8..12].copy_from_slice(&29u32.to_be_bytes());
 
+            let mut next_deadline = Instant::now();
             while !stop_signal.load(Ordering::Relaxed) {
-                let loop_start = Instant::now();
 
                 // 1. Aceptar clientes
                 match listener.accept() {
@@ -348,14 +348,23 @@ impl NetworkTxController {
                     bytes_sent.fetch_add(chunk_buf.len() as u64, Ordering::Relaxed);
                 }
 
-                // Pacing de reloj dinámico según la tasa de muestreo activa o solicitada por el cliente
+                // Pacing de reloj monotónico (sin drift acumulado) según la tasa de muestreo activa
                 let active_rate = client_sample_rate.load(Ordering::Relaxed).max(10_000);
                 let dynamic_chunk_duration_sec = chunk_samples as f64 / active_rate as f64;
                 let dynamic_chunk_duration = std::time::Duration::from_secs_f64(dynamic_chunk_duration_sec);
 
-                let elapsed = loop_start.elapsed();
-                if elapsed < dynamic_chunk_duration {
-                    std::thread::sleep(dynamic_chunk_duration - elapsed);
+                let now = Instant::now();
+                if active_clients.is_empty() {
+                    next_deadline = now + dynamic_chunk_duration;
+                    std::thread::sleep(dynamic_chunk_duration);
+                } else {
+                    next_deadline += dynamic_chunk_duration;
+                    if next_deadline > now {
+                        std::thread::sleep(next_deadline - now);
+                    } else if now.duration_since(next_deadline) > std::time::Duration::from_millis(200) {
+                        // Evitar ráfagas tras una pausa larga del SO
+                        next_deadline = now;
+                    }
                 }
             }
 
