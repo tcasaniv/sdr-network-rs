@@ -28,11 +28,11 @@ Este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/) para prot
 ---
 
 ## `v0.1.1` — Modularización Interna (`PATCH`)
-- [ ] Dividir `src/lib.rs` en módulos claros sin romper la API pública ni cambiar las firmas existentes:
+- [x] Dividir `src/lib.rs` en módulos claros sin romper la API pública ni cambiar las firmas existentes:
   - `controller.rs` (`NetworkTxController`, `NetworkStreamHandle`, `NetworkStreamStats`).
   - `gnuradio.rs` (`GnuRadioProtocol`, `GnuRadioFormat`, `start_gnuradio_stream`).
   - `rtl_tcp.rs` (`R820T_GAINS_TENTHS_DB`, `ActiveRtlClient`, `FastRng`, `start_rtl_tcp_server`).
-- [ ] Mantener todos los re-exports en `src/lib.rs`.
+- [x] Mantener todos los re-exports en `src/lib.rs`.
 
 ---
 

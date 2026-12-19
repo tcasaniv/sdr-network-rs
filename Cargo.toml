@@ -1,6 +1,6 @@
 [package]
 name = "sdr-network"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 authors = ["tcasaniv"]
 description = "Network SDR servers, emulators, and raw I/Q streaming (RTL-TCP, GNU Radio UDP/TCP) in pure Rust"
