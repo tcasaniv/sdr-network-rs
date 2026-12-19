@@ -5,7 +5,7 @@
 
 Crate en Rust puro (`std::net`, cero dependencias obligatorias) para emular servidores SDR por red, conectar clientes remotos y compartir o grabar flujos de muestras I/Q.
 
-## Características (`v0.1.0`)
+## Características
 
 - **Servidor RTL-TCP (`rtl_tcp`):** Compatible con SDR#, SDR++, GQRX, CubicSDR y clientes `rtl_tcp`, con soporte de comandos de sintonización, frecuencia de muestreo y ganancia (`R820T_GAINS_TENTHS_DB`).
 - **Stream GNU Radio UDP/TCP:** Envío de muestras I/Q en formatos `Fc32` (`cf32`) y `Sc16` (`cs16`).
